@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "oliveyoung-kbeauty": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,studio001/oliveyoung-global-kr-beauty-api",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      }
+    }
+  }
+}
