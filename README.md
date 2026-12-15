@@ -160,7 +160,7 @@ Live Apify Store pricing comparison (audited continuously from the anonymous Sto
 
 ## More Studio 001 MCP Tools & Workflows
 
-- **All 55 Studio 001 Actors in one MCP URL (Korea + US + B2B + Finance):** [`studio001inc/studio001-agent-tools`](https://github.com/studio001inc/studio001-agent-tools)
+- **All Studio 001 Actors in one MCP URL (Korea + US + B2B + Finance):** [`studio001inc/studio001-agent-tools`](https://github.com/studio001inc/studio001-agent-tools)
 - **Live honest price comparison & interactive MCP config builder:** [studio001inc.github.io/studio001-agent-tools](https://studio001inc.github.io/studio001-agent-tools/)
 - **Apify Storefront (Olive Young Actor):** [apify.com/studio001/oliveyoung-global-kr-beauty-api](https://apify.com/studio001/oliveyoung-global-kr-beauty-api?fpr=fp2m8h)
 - **Coupang Korea MCP Server (쿠팡 MCP):** [`studio001inc/coupang-korea-mcp`](https://github.com/studio001inc/coupang-korea-mcp)
