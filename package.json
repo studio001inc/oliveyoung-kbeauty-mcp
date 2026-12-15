@@ -1,0 +1,17 @@
+{
+  "name": "oliveyoung-kbeauty-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Olive Young Korea and Global K-beauty products, KRW and USD prices, Top 100 and Today's Special.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "npx --yes wrangler@4 dev",
+    "deploy": "npx --yes wrangler@4 deploy",
+    "sync-tools": "node scripts/sync-tools.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
