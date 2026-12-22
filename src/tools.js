@@ -1377,21 +1377,22 @@ export default [
   {
     "name": "studio001--oliveyoung-global-kr-beauty-api",
     "title": "studio001/oliveyoung-global-kr-beauty-api",
-    "description": "This tool calls the Actor \"studio001/oliveyoung-global-kr-beauty-api\" and retrieves its output results.\nActor description: No-login Olive Young Global & Korea (올리브영) beauty scraper ($0.99/1K Free, $0.79/1K Gold, Platform costs included). Split-proxy routing ($0 Global proxy, auto KR) extracting USD/KRW prices, discounts, Top 100 Best Sellers, ratings & reviews—$0 on errors, MCP ready.",
+    "description": "This tool calls the Actor \"studio001/oliveyoung-global-kr-beauty-api\" and retrieves its output results.\nActor description: Olive Young (올리브영) product data from the Global store (USD and other currencies) and the Korean store (KRW): keyword search, Global Top 100 best sellers and trending keywords, with prices, discounts, ratings, review counts and store flags. $0.99/1K, no product fee on empty runs.",
     "inputSchema": {
       "title": "OliveYoung Global & KR Beauty API Input",
-      "description": "Extract K-Beauty products, USD/KRW prices, discounts, ratings, review counts, Top 100 Best Sellers, and trending search keywords across OliveYoung Global and OliveYoung Korea at 256 MB RAM.",
+      "description": "Olive Young (올리브영) products with USD/KRW prices, discounts, ratings, review counts, Global Top 100 best sellers and trending search keywords, from Olive Young Global and Olive Young Korea.",
       "type": "object",
       "properties": {
         "queries": {
           "title": "Search Queries (검색어)",
-          "description": "Product or brand keywords used in search mode (e.g., [\"serum\", \"sunscreen\"] for Global or [\"선크림\", \"세럼\"] for KR).\nExample values: [\"serum\"]",
           "type": "array",
+          "description": "Product or brand keywords used in search mode (e.g., [\"serum\", \"sunscreen\"] for Global or [\"선크림\", \"세럼\"] for KR).\nExample values: [\"serum\"]",
           "default": [
             "serum"
           ],
-          "prefill": [
-            "serum"
+          "example": [
+            "serum",
+            "sunscreen"
           ],
           "items": {
             "title": "Search Queries (검색어)",
@@ -1404,77 +1405,83 @@ export default [
         },
         "mode": {
           "title": "Extraction Mode (수집 모드)",
-          "description": "search: keyword search across Global and/or KR storefronts; best_sellers: Global Top 100 Best Sellers ranking; popular_keywords: real-time trending K-Beauty search terms.\nExample values: \"search\"",
           "type": "string",
+          "description": "search: keyword search across Global and/or KR storefronts; best_sellers: Global Top 100 Best Sellers ranking; popular_keywords: real-time trending K-Beauty search terms.\nExample values: \"search\"",
           "enum": [
             "search",
             "best_sellers",
             "popular_keywords"
           ],
+          "enumTitles": [
+            "Keyword Search (키워드 검색)",
+            "Global Best Sellers Top 100 (글로벌 베스트셀러)",
+            "Trending Popular Keywords (인기 검색어)"
+          ],
           "default": "search",
-          "prefill": "search",
           "examples": [
             "search"
           ]
         },
         "storefront": {
           "title": "Storefront Target (스토어 타겟 — Search Mode)",
-          "description": "Select global (global.oliveyoung.com USD/EN, $0 proxy), kr (oliveyoung.co.kr KRW/KO, auto KR Residential on Cloud), or both simultaneously.\nExample values: \"global\"",
           "type": "string",
+          "description": "global (global.oliveyoung.com, USD and other currencies), kr (oliveyoung.co.kr, KRW; read through a residential proxy in South Korea on Apify), or both.\nExample values: \"global\"",
           "enum": [
             "global",
             "kr",
             "both"
           ],
+          "enumTitles": [
+            "Global Storefront (global.oliveyoung.com, USD/EN)",
+            "KR Domestic Storefront (oliveyoung.co.kr, KRW/KO)",
+            "Both Global & KR Storefronts (글로벌+한국몰 동시 비교)"
+          ],
           "default": "global",
-          "prefill": "global",
           "examples": [
             "global"
           ]
         },
         "maxProductsPerQuery": {
           "title": "Max Products Per Query / Ranking",
-          "description": "Maximum number of products to extract per query or Best Sellers ranking (supports automatic pagination up to 200).\nExample values: 24",
           "type": "integer",
+          "description": "Maximum number of products to extract per query or Best Sellers ranking (supports automatic pagination up to 200).\nExample values: 24",
           "default": 24,
-          "prefill": 24,
+          "minimum": 1,
+          "maximum": 200,
+          "unit": "products",
           "examples": [
             24
           ]
         },
         "currency": {
           "title": "Global Currency Code (글로벌 통화)",
-          "description": "Currency code for OliveYoung Global API requests (USD, JPY, EUR, SGD, GBP). KR storefront always returns native KRW.\nExample values: \"USD\"",
           "type": "string",
+          "description": "Currency code for OliveYoung Global API requests (USD, JPY, EUR, SGD, GBP). KR storefront always returns native KRW.\nExample values: \"USD\"",
           "default": "USD",
-          "prefill": "USD",
           "examples": [
             "USD"
           ]
         },
         "language": {
           "title": "Global Language Code (글로벌 언어)",
-          "description": "Language code for OliveYoung Global API responses (en, ja).\nExample values: \"en\"",
           "type": "string",
+          "description": "Language code for OliveYoung Global API responses (en, ja).\nExample values: \"en\"",
           "default": "en",
-          "prefill": "en",
           "examples": [
             "en"
           ]
         },
         "includeDetails": {
           "title": "Enrich Global Products with Detail JSON-LD",
-          "description": "Fetches Global product detail pages (up to first 50 Global search/best_sellers items) to populate schema.org rating, reviewCount, and product description.",
           "type": "boolean",
-          "default": false,
-          "prefill": false
+          "description": "Fetches Global product detail pages (up to first 50 Global search/best_sellers items) to populate schema.org rating, reviewCount, and product description.",
+          "default": false
         },
         "proxyConfiguration": {
           "title": "Proxy Configuration",
-          "description": "Split-proxy default {}: Global (global.oliveyoung.com) stays $0 proxy-free, while KR (oliveyoung.co.kr) automatically routes via KR Residential proxy on Apify Cloud unless explicitly disabled ({useApifyProxy: false}).\nExample values: {}",
           "type": "object",
+          "description": "Leave {}. On Apify the Korean store is read through a residential proxy in South Korea and a blocked Global request is retried once through it; the cost is included. Set a custom proxy only if you need to.\nExample values: {}",
           "default": {},
-          "prefill": {},
           "properties": {
             "useApifyProxy": {
               "title": "Use Apify Proxy",
@@ -1516,8 +1523,11 @@ export default [
         },
         "maxTotalChargeUsd": {
           "title": "Max Total Charge (USD)",
+          "type": "number",
           "description": "Optional hard Pay-Per-Event spending limit (USD) for this run. Stops pushing/charging before exceeding this cap.",
-          "type": "number"
+          "minimum": 0,
+          "unit": "USD",
+          "example": 1
         },
         "waitSecs": {
           "type": "integer",
