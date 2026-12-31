@@ -7,7 +7,7 @@
 
 **English (Olive Young Scraper API)** | **[한국어 (올리브영 MCP 서버 가이드)](#한국어--올리브영-mcp-서버)**
 
-Connect **Claude Code, Claude Desktop, Cursor, VS Code, or Windsurf** directly to live **Olive Young Korea (`oliveyoung.co.kr`) & Olive Young Global (`global.oliveyoung.com`)** K-Beauty catalogs, KRW/USD pricing parity, Top 100 Best Sellers, trending keywords, Today's Special (`오늘특가`), and Today Dream (`오늘드림`) flags over a single Streamable HTTP MCP URL — no login, no cookies, and zero headless browsers (`256 MB` RAM vs `2–4 GB` Playwright scrapers).
+Connect **Claude Code, Claude Desktop, Cursor, VS Code, or Windsurf** directly to live **Olive Young Korea (`oliveyoung.co.kr`) & Olive Young Global (`global.oliveyoung.com`)** K-Beauty catalogs, KRW/USD pricing parity, Top 100 Best Sellers, trending keywords, Today's Special (`오늘특가`), and Today Dream (`오늘드림`) flags over a single Streamable HTTP MCP URL — no login, no cookies, and no headless browser.
 
 Powered by **[`studio001/oliveyoung-global-kr-beauty-api`](https://apify.com/studio001/oliveyoung-global-kr-beauty-api?fpr=fp2m8h)** on Apify (`$0.79/1K` Gold · `$0.99/1K` Free · `$0.00005` start fee · proxy costs included in the price · `$0` on failed queries · hard `maxTotalChargeUsd` spend cap).
 
@@ -123,16 +123,16 @@ https://mcp.apify.com/?tools=fetch-actor-details,studio001/oliveyoung-global-kr-
 
 ---
 
-## Honest Price Comparison (Audited Live)
+## Honest Price Comparison
 
-Live Apify Store pricing comparison (audited continuously from the anonymous Store API at [studio001inc.github.io/studio001-agent-tools/#compare](https://studio001inc.github.io/studio001-agent-tools/#compare)):
+Read from the public Apify API on 2026-12-31. The start fee is for one run at the Actor's default memory. Other Actors are compared at [studio001.dev/#compare](https://studio001.dev/#compare).
 
 | Scraper / API | Free Tier / 1K | Gold Tier / 1K | Start Fee | Scope & Honest Trade-off |
 |---|---:|---:|---:|---|
-| **[`studio001/oliveyoung-global-kr-beauty-api`](https://apify.com/studio001/oliveyoung-global-kr-beauty-api?fpr=fp2m8h)** | **$0.99** | **$0.79** | **$0.00005** | **Dual storefront (`global` + `kr` + `both`)**, Top 100 Best Sellers, trending keywords, `todaySpecial` & `quickDelivery`, proxy costs included (`256 MB`, no browser), `$0` on failed ops. Newer listing (`users30d` still growing). |
-| `sian.agency/olive-young-product-scraper` | $7.80 | $1.30 | $0.05 | **Global storefront only** (`7.9x` pricier on Free + `$0.05` start fee per run). Also pricier at Gold tier (`$1.30/1K`), but includes detail ingredients; more established (`12` 30d users). |
-| `cocomoon/oliveyoung-scraper` | $4.00 | $3.60 | $0.005 | Korea store (`oliveyoung.co.kr`) rankings, search & KR/EN INCI ingredients. Higher per-1K rate, but established user base (`51` 30d users) and full INCI ingredient lists. |
-| `cocomoon/oliveyoung-review-scraper` | $3.00 | $2.60 | $0.005 | Dedicated deep review scraper (KR + Global past the 100-review cap); specialized for full review text & reviewer skin profile (`27` 30d users). |
+| **[`studio001/oliveyoung-global-kr-beauty-api`](https://apify.com/studio001/oliveyoung-global-kr-beauty-api?fpr=fp2m8h)** | **$0.99** | **$0.79** | **$0.00005** | **Dual storefront (`global` + `kr` + `both`)**, Top 100 Best Sellers, trending keywords, `todaySpecial` & `quickDelivery`, proxy costs included (`256 MB`, no browser), `$0` on failed ops. Newer listing with few users so far. |
+| `sian.agency/olive-young-product-scraper` | $7.80 | $1.30 | $0.05 Free, $0.005 Gold | Global storefront, prices in USD. Detail rows with ingredients and specs cost `$32.40/$8.10 per 1K`. `6` users in 30 days. |
+| `cocomoon/oliveyoung-scraper` | $4.00 | $3.60 | $0.005 | Korea store (`oliveyoung.co.kr`): best-seller rankings, search, and full ingredient lists in Korean and English INCI, which our Actor does not return. `58` users in 30 days. |
+| `cocomoon/oliveyoung-review-scraper` | $3.00 | $2.60 | $0.005 | A different job: review text from the Korea and Global stores, with the reviewer's skin profile. `22` users in 30 days. |
 
 > **Spend safety:** Every run supports `maxTotalChargeUsd` so an AI agent loop or daily K-Beauty price monitor can never exceed your budget.
 
@@ -149,7 +149,7 @@ Live Apify Store pricing comparison (audited continuously from the anonymous Sto
   - 한국몰 요청은 KR 레지덴셜 프록시로 보내고, 글로벌 요청은 직접 보내다가 막힐 때만 그 프록시로 다시 보냅니다. 프록시 비용은 건당 가격에 들어 있습니다.
 - **투명한 종량제 (Pay-Per-Event):**
   - Free 티어 **`$0.99 / 1,000건`**, Gold 티어 **`$0.79 / 1,000건`** (시작 수수료 `$0.00005`, 실패/빈 응답은 **`$0` 과금 없음**).
-  - Global 전용 `$7.80/1K` Free 티어 스크래퍼 대비 비용을 크게 낮췄으며, `maxTotalChargeUsd`로 실행당 최대 비용 상한을 걸 수 있습니다.
+  - `maxTotalChargeUsd`로 실행당 최대 비용 상한을 걸 수 있습니다.
 - **3가지 내장 모드:** `search`(키워드·브랜드 검색), `best_sellers`(글로벌 Top 100 베스트셀러), `popular_keywords`(실시간 급상승 검색어 및 순위 변동).
 
 ### 활용 예시
